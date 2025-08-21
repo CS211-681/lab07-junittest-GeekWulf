@@ -20,6 +20,8 @@ class StudentTest {
     void testAddScore(){
         s.addScore(45.15);
         assertEquals(45.15, s.getScore());
+
+        System.out.println("✅ Test เพิ่มคะแนนนักเรียนได้");
     }
 
     @Test
@@ -27,17 +29,34 @@ class StudentTest {
     void testCalculateScore(){
         s.addScore(1);
         assertEquals("F", s.getGrade());
+
+        System.out.println("✅ Test คำนวณเกรดได้");
     }
 
     @Test
-    @DisplayName("เปลี่ยนชื่อจริงไหม")
-    void testIsContainName() {
-        s.changeName("TesTesTESttEsT");
-        assertEquals(true, s.isNameContains("TesTesTesT"));
+    @DisplayName("Test เปลี่ยนชื่อจริงไหม")
+    void testChangeName() {
+        s.changeName("TesTesTESttEsT"); // ชื่อใหม่
+        assertEquals(true, s.isNameContains("TesTesTESttEsT"));
+
+        System.out.println("✅ Test เปลี่ยนชื่อนักเรียนได้");
     }
 
     @Test
-    @DisplayName("คะแนนเพิ่มขึ้นหลายรอบแล้วเกรดเปลี่ยนไหม")
+    @DisplayName("Test หาชื่อได้ถูกต้องไหม")
+    void testIsNameContains() {
+        assertEquals(true, s.isNameContains("t"));
+        assertEquals(true, s.isNameContains("T"));
+        assertEquals(true, s.isNameContains("Te"));
+        assertEquals(true, s.isNameContains("eS"));
+
+        assertEquals(false, s.isNameContains("vR"));
+
+        System.out.println("✅ Test หาชื่อนักเรียนได้ถูกต้อง");
+    }
+
+    @Test
+    @DisplayName("Test คะแนนเพิ่มขึ้นหลายรอบแล้วเกรดเปลี่ยนไหม")
     void testAddScoreMultipleTime() {
         s.addScore(49.99999); // 49.99999 -> F
         assertEquals("F", s.getGrade());
@@ -53,6 +72,8 @@ class StudentTest {
 
         s.addScore(0.00001); // 70.00000 -> B
         assertEquals("B", s.getGrade());
+
+        System.out.println("✅ Test คะแนนเพิ่มขึ้นหลายรอบแล้วเกรดเปลี่ยนไหม");
     }
 
     @Test
@@ -62,5 +83,7 @@ class StudentTest {
 
         String dummyID = "00000000";
         assertEquals(false, s.isId(dummyID));
+
+        System.out.println("✅ Test หานักเรียนจาก Student ID");
     }
 }
